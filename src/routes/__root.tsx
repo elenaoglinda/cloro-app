@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { gtmHeadScript, gtmNoscriptIframe } from "../lib/google-tag-manager";
 import { Toaster } from "sonner";
 
 function NotFoundComponent() {
@@ -138,9 +139,13 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="es">
       <head>
+        {/* Google Tag Manager: as high in <head> as possible */}
+        <script dangerouslySetInnerHTML={{ __html: gtmHeadScript }} />
         <HeadContent />
       </head>
       <body>
+        {/* Google Tag Manager (noscript): immediately after <body> */}
+        <noscript dangerouslySetInnerHTML={{ __html: gtmNoscriptIframe }} />
         {children}
         <Scripts />
       </body>
